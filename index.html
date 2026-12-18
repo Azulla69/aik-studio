@@ -15,9 +15,13 @@
   <meta property="og:image" content="https://azulla69.github.io/aik-studio/assets/hero.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/apex.svg">
-  <link rel="stylesheet" href="studio.css">
-  <script defer src="studio.js"></script>
+  <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="studio.css?v=2">
+  <script defer src="studio.js?v=2"></script>
   <script defer src="brief.js"></script>
+  <script defer src="light.js"></script>
+  <script defer src="embers.js"></script>
+  <script defer src="scene.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,7 +33,7 @@
   <a class="skip" href="#work">Перейти к проектам</a>
   <header id="mast">
     <div class="wrap bar">
-      <a class="brand" href="#home" aria-label="AIK Studio, на главную"><img src="assets/apex.svg" alt="" width="42" height="38">AIK<span>Studio</span></a>
+      <a class="brand" href="#home" aria-label="AIK Studio, на главную"><svg aria-hidden="true" viewBox="0 0 120 108"><path pathLength="1" d="M0 102 48 6H72L120 102H94L60 33 26 102ZM42 102 60 66 78 102Z"/></svg>AIK<span>Studio</span></a>
       <nav id="nav" aria-label="Навигация по сайту">
         <a href="#work">Проекты</a><a href="#services">Услуги</a><a href="#studio">Студия</a><a href="#contact">Контакты</a>
       </nav>
@@ -41,6 +45,7 @@
     <section id="home" aria-label="AIK Studio">
       <div class="landscape" aria-hidden="true">
         <img src="assets/hero.webp" alt="" fetchpriority="high" width="1774" height="887">
+        <canvas id="light"></canvas>
         <canvas id="embers"></canvas>
       </div>
       <div class="wrap hero">
@@ -54,7 +59,12 @@
         </div>
         <div class="base">
           <a class="scroll" href="#work"><i></i>Листай вниз</a>
-          <button id="sound" aria-pressed="false" aria-label="Включить фоновый звук"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>Звук выкл.</span></button>
+          <div class="controls">
+            <button id="motion" aria-pressed="false" aria-label="Приостановить анимацию" title="Приостановить анимацию" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/><path d="M6 4l10 6-10 6Z"/></svg>
+            </button>
+            <button id="sound" aria-pressed="false" aria-label="Включить фоновый звук"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>Звук выкл.</span></button>
+          </div>
         </div>
       </div>
     </section>

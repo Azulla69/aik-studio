@@ -5,8 +5,24 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mast = one('#mast');
   const menu = one('#menu');
+  const rail = one('#nav');
+  const home = one('#home');
   const nav = all('#nav a');
   const sections = nav.map(a => one(a.hash));
+  const mobile = matchMedia('(max-width:880px)');
+  let current = -1;
+
+  function underline() {
+    if (mobile.matches) return;
+    const active = rail.querySelector('a:hover, a:focus-visible') || nav[current];
+    if (active) rail.style.setProperty('--x', active.offsetLeft + 'px');
+    rail.style.setProperty('--width', (active?.offsetWidth || 0) + 'px');
+    rail.classList.add('tracked');
+  }
+  for (const event of ['pointerover','pointerleave','focusin','focusout']) {
+    rail.addEventListener(event, () => requestAnimationFrame(underline));
+  }
+  new ResizeObserver(underline).observe(rail);
 
   function toggleMenu(state) {
     menu.setAttribute('aria-expanded', String(state));
@@ -25,12 +41,18 @@
       menu.focus();
     }
   });
-  matchMedia('(max-width:880px)').addEventListener('change', () => toggleMenu(false));
+  mobile.addEventListener('change', () => toggleMenu(false));
   function followScroll() {
     mast.classList.toggle('fixed', scrollY > 26);
+    const progress = Math.max(0, Math.min(1, scrollY / home.offsetHeight));
+    const exit = motion.matches || document.documentElement.classList.contains('still') ? 0 : progress ** 1.65;
+    home.style.setProperty('--exit', exit.toFixed(3));
     const y = innerHeight * .4;
     let active = sections.findLastIndex(el => el.getBoundingClientRect().top <= y);
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = 3;
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = nav.length - 1;
+    if (current === active) return;
+    current = active;
+    underline();
     nav.forEach((a,i) => {
       if (i === active) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -45,8 +67,8 @@
         entry.target.classList.remove('waiting');
         appear.unobserve(entry.target);
       }
-    }, {rootMargin:'90px'});
-    for (const el of all('.section-head,.project,.service-list,.timeline li,.outro .wrap')) {
+    }, {rootMargin:'0px 0px -3% 0px'});
+    for (const el of all('.chapter .eyebrow,.section-head,.project,.divided>div,.timeline li,.outro .wrap')) {
       if (el.getBoundingClientRect().top > innerHeight) {
         el.classList.add('rise', 'waiting');
         appear.observe(el);
@@ -147,50 +169,4 @@
   film.addEventListener('close', () => { video.pause();volume(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); volume(); });
 
-  // Ember trajectories are simulated independently from the landscape.
-  const canvas = one('#embers'), ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const image = one('.landscape img');
-  let sparks=[],frame=0,last=0,live=true,wind=0,aim=0;
-  function prepare() {
-    const ratio = Math.min(1.5,devicePixelRatio);
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
-    const anchorX=image.offsetLeft+image.clientWidth*.732;
-    const anchorY=image.offsetTop+image.clientHeight*.732;
-    const spread=image.clientWidth*.23;
-    sparks = Array.from({length:Math.min(96,Math.ceil(w/12))},()=>({
-      x:anchorX+(Math.random()-.5)*spread*2, y:anchorY+(Math.random()-.5)*image.clientHeight*.15,
-      r:Math.random()*1.3+.38, phase:Math.random()*6.28, age:Math.random(),
-      range:(.12+Math.random()*.54)*image.clientHeight, rate:.084+Math.random()*.16
-    }));
-  }
-  function draw(now) {
-    const dt=Math.min(.06,(now-last)/1000);
-    if (dt<.028) {frame=requestAnimationFrame(draw);return}
-    last=now;wind+=(aim-wind)*.048;
-    ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
-    for(const s of sparks){
-      s.age=(s.age+dt*s.rate)%1;
-      const x=s.x+Math.sin(s.phase+5*s.age)*19+(wind+12)*s.age;
-      const y=s.y-s.range*s.age;
-      ctx.globalAlpha=Math.sin(s.age*Math.PI)*(.6+.29*Math.sin(s.phase+now*.004));
-      ctx.beginPath();ctx.fillStyle='#ff5a14';ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fill();
-      if(s.r>1){ctx.fillStyle='#ffc777';ctx.fillRect(x-.42,y-.9,.84,1.8)}
-    }
-    frame=requestAnimationFrame(draw);
-  }
-  function sync(){
-    cancelAnimationFrame(frame);
-    if(live&&!motion.matches&&!document.hidden&&!document.querySelector('dialog[open]'))frame=requestAnimationFrame(draw);
-    else ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
-  }
-  prepare();sync();
-  new ResizeObserver(prepare).observe(image);
-  new IntersectionObserver(([entry])=>{live=entry.isIntersecting;sync()}).observe(canvas);
-  const observer=new MutationObserver(sync);
-  for(const d of all('dialog'))observer.observe(d,{attributes:true,attributeFilter:['open']});
-  addEventListener('pointermove',e=>{aim=(e.clientX/innerWidth-.5)*86},{passive:true});
-  document.addEventListener('visibilitychange',sync);
-  motion.addEventListener('change',sync);
 })();
