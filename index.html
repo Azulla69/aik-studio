@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>AIK Studio — разработка сайтов, приложений и игр</title>
+  <meta name="description" content="AIK Studio проектирует сайты, веб-приложения и игры, создаёт 3D-графику. Посмотри работы студии и обсуди свой проект с нами в Telegram.">
+  <link rel="canonical" href="https://azulla69.github.io/aik-studio/">
+  <meta property="og:url" content="https://azulla69.github.io/aik-studio/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIK Studio — сайты, приложения и игры">
+  <meta property="og:description" content="От первой идеи до запуска. Посмотри проекты студии и обсуди свой с командой.">
+  <meta property="og:image" content="https://azulla69.github.io/aik-studio/assets/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/apex.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+  <script defer src="brief.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.87 3.26c-.35-.33-.97-.28-1.6-.06L2.41 10.1c-1.31.52-1.4 1.14-.35 1.47l4.68 1.46L17.6 6.27c.5-.29.95-.13.58.2l-8.8 7.94-.33 4.65c.48 0 .69-.22.94-.48l2.26-2.19 4.68 3.45c.87.48 1.48.23 1.69-.8l3.14-14.83c.13-.49.13-.73.11-.95Z"/></symbol>
+  </svg>
+  <a class="skip" href="#work">Перейти к проектам</a>
+  <header id="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="AIK Studio, на главную"><img src="assets/apex.svg" alt="" width="42" height="38">AIK<span>Studio</span></a>
+      <nav id="nav" aria-label="Навигация по сайту">
+        <a href="#work">Проекты</a><a href="#services">Услуги</a><a href="#studio">Студия</a><a href="#contact">Контакты</a>
+      </nav>
+      <a class="pill top-link" href="https://t.me/Azulla_69" target="_blank" rel="noopener noreferrer" aria-label="Обсудить проект в Telegram">Обсудить проект <svg><use href="#ne"/></svg></a>
+      <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="AIK Studio">
+      <div class="landscape" aria-hidden="true">
+        <img src="assets/hero.webp" alt="" fetchpriority="high" width="1774" height="887">
+        <canvas id="embers"></canvas>
+      </div>
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="eyebrow"><i></i> Студия цифровой разработки</div>
+          <h1><span>Создаём сайты,</span> <span>приложения</span> <span>и игры<em>.</em></span></h1>
+          <div class="actions">
+            <a class="pill hot" href="#work">Наши проекты <svg><use href="#down"/></svg></a>
+            <button id="watch" aria-haspopup="dialog"><span class="play"><svg viewBox="0 0 16 16"><path d="M4 2.2 14 8 4 13.8Z"/></svg></span><span>Шоурил <small>00:16</small></span></button>
+          </div>
+        </div>
+        <div class="base">
+          <a class="scroll" href="#work"><i></i>Листай вниз</a>
+          <button id="sound" aria-pressed="false" aria-label="Включить фоновый звук"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>Звук выкл.</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="wrap chapter">
+      <div class="eyebrow"><i></i> Портфолио</div>
+      <div class="section-head"><h2>Избранные проекты<em>.</em></h2>
+        <p>Четыре концепта студии — от первой встречи с брендом до целого игрового мира.</p>
+      </div>
+      <div class="gallery">
+        <button class="project" data-project="site" aria-haspopup="dialog">
+          <span class="cover"><img src="assets/north.webp" srcset="assets/north-sm.webp 840w, assets/north.webp 1536w" sizes="(max-width:740px) 100vw, 46vw" width="1536" height="1024" alt="Парусная яхта между арктическими айсбергами"><span class="toponym">Север</span></span>
+          <span class="caption"><strong>Север</strong><span>Сайт экспедиционных туров</span><svg><use href="#ne"/></svg></span>
+        </button>
+        <button class="project" data-project="app" aria-haspopup="dialog">
+          <span class="cover"><img src="assets/court.webp" srcset="assets/court-sm.webp 840w, assets/court.webp 1536w" sizes="(max-width:740px) 100vw, 46vw" width="1536" height="1024" alt="Приложение KORT на смартфоне рядом с мячом" loading="lazy"></span>
+          <span class="caption"><strong>KORT</strong><span>Telegram Mini App для падел-клуба</span><svg><use href="#ne"/></svg></span>
+        </button>
+        <button class="project" data-project="game" aria-haspopup="dialog">
+          <span class="cover"><img src="assets/run.webp" srcset="assets/run-sm.webp 840w, assets/run.webp 1536w" sizes="(max-width:740px) 100vw, 46vw" width="1536" height="1024" alt="Мотоциклист на ночной трассе в футуристическом городе" loading="lazy"></span>
+          <span class="caption"><strong>Neon Run</strong><span>Гоночная игра для ПК</span><svg><use href="#ne"/></svg></span>
+        </button>
+        <button class="project" data-project="3d" aria-haspopup="dialog">
+          <span class="cover"><img src="assets/sonic.webp" srcset="assets/sonic-sm.webp 840w, assets/sonic.webp 1536w" sizes="(max-width:740px) 100vw, 46vw" width="1536" height="1024" alt="Детали наушника Forma в разборе" loading="lazy"></span>
+          <span class="caption"><strong>Forma</strong><span>3D-презентация аудиотехники</span><svg><use href="#ne"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="wrap chapter divided" id="services">
+      <div><div class="eyebrow"><i></i> Услуги</div><h2>Что делаем<em>.</em></h2><p>Поможем выбрать формат под задачу, оценить объём работы и решить, с чего стоит начать.</p></div>
+      <div class="service-list">
+        <details open><summary><small>01</small>Сайты и магазины</summary>
+          <p>Покажем, чем полезен твой продукт, и выстроим путь от знакомства до заявки или оплаты. Команда сможет сама обновлять контент, цены и каталог.</p>
+          <p>Проектируем структуру, пишем тексты, собираем адаптивный сайт. Подключаем аналитику, платёжные системы и CRM.</p>
+          <button data-brief="site">Составить бриф на сайт <svg><use href="#ne"/></svg></button>
+        </details>
+        <details><summary><small>02</small>Приложения</summary>
+          <p>Перенесём запись, заказы и управление клиентами из чатов и таблиц в один сервис. Для клиентов и сотрудников создадим разные сценарии и права доступа.</p>
+          <p>Разрабатываем веб-приложения, личные кабинеты и Telegram Mini Apps. Проектируем API и интеграции с действующими системами.</p>
+          <button data-brief="app">Составить бриф на приложение <svg><use href="#ne"/></svg></button>
+        </details>
+        <details><summary><small>03</small>Разработка игр</summary>
+          <p>Проверим основную механику на игровом прототипе. Ты сможешь оценить управление, темп и сложность до того, как начнётся производство уровней.</p>
+          <p>Создаём игры для ПК и мобильных устройств. Работаем над игровым миром, графикой, интерфейсом и звуком, готовим сборку к релизу.</p>
+          <button data-brief="game">Составить бриф на игру <svg><use href="#ne"/></svg></button>
+        </details>
+        <details><summary><small>04</small>3D и анимация</summary>
+          <p>Покажем в движении то, что сложно передать фотографией. Разберём устройство на детали, сменим материалы или проведём зрителя внутри пространства.</p>
+          <p>Создаём модели, ставим свет, готовим ролики и сцены для сайта. Предусмотрим лёгкую версию для мобильных устройств.</p>
+          <button data-brief="3d">Составить бриф на графику <svg><use href="#ne"/></svg></button>
+        </details>
+      </div>
+    </section>
+    <section class="wrap chapter" id="studio">
+      <div class="eyebrow"><i></i> О студии</div>
+      <div class="section-head"><h2>От идеи до запуска<em>.</em></h2>
+        <p>AIK Studio объединяет дизайн, разработку и 3D. Ты участвуешь в ключевых решениях и видишь, как меняется продукт.</p></div>
+      <ol class="timeline">
+        <li><h3>Задача</h3><p>Уточняем, кто будет пользоваться продуктом и что он должен уметь. Согласуем функции, смету и график.</p></li>
+        <li><h3>Прототип</h3><p>Проходим главный сценарий вместе с тобой. Уточняем интерфейс и выбираем визуальное направление.</p></li>
+        <li><h3>Разработка</h3><p>Показываем рабочие версии по этапам, подключаем нужные сервисы и проверяем продукт на целевых устройствах.</p></li>
+        <li><h3>Релиз</h3><p>Публикуем продукт, передаём исходники, доступы и инструкции. Обсуждаем поддержку и следующие обновления.</p></li>
+      </ol>
+    </section>
+    <section class="outro" id="contact"><div class="wrap">
+      <div class="eyebrow"><i></i> Контакты</div>
+      <h2>Этот сайт мы сделали для себя.<br>Представь, что мы сделаем <em>для тебя.</em></h2>
+      <div class="actions">
+        <a class="pill hot" href="https://t.me/Azulla_69" target="_blank" rel="noopener noreferrer"><svg><use href="#telegram"/></svg> Написать в Telegram</a>
+        <button class="pill outline" data-brief>Составить бриф <svg><use href="#ne"/></svg></button>
+      </div>
+      <p>Опиши идею в чате или пришли нам готовый бриф.</p>
+    </div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#home"><img src="assets/apex.svg" alt="" width="42" height="38">AIK<span>Studio</span></a>
+    <a href="https://t.me/Azulla_69" target="_blank" rel="noopener noreferrer">@Azulla_69</a><a href="#home">Наверх ↑</a>
+  </footer>
+  <dialog id="film" aria-label="Шоурил AIK Studio"><button class="close" aria-label="Закрыть видео"><svg><use href="#cross"/></svg></button><video controls playsinline preload="none" poster="assets/hero-sm.webp" aria-label="Проекты студии AIK" src="assets/reel.mp4"></video></dialog>
+  <dialog id="case" aria-labelledby="case-name"><button class="close" aria-label="Закрыть проект"><svg><use href="#cross"/></svg></button><div id="case-body"></div></dialog>
+  <dialog id="brief"></dialog>
+</body>
+</html>
