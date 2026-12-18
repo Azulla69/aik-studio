@@ -259,12 +259,12 @@ dialog[open]{animation:enter .3s ease-out}
  body{font-size:16px}
  .hero{padding:112px 0 30px;min-height:0;display:block}
  .intro{display:flex;flex-direction:column}
- .intro .actions{margin-top:clamp(310px,86vw,545px);gap:24px}
+ .intro .actions{margin-top:clamp(310px,86vw,516px);gap:24px}
  h1{font-size:min(11.4vw,72px);line-height:1.005;letter-spacing:-.041em;margin:19px 0 0}
  .eyebrow{gap:10px;font-size:10px;letter-spacing:.13em}
  .eyebrow i{width:6px;height:6px}
- .landscape{height:clamp(350px,min(104vw,calc(92vw + 49px)),620px);top:auto;bottom:94px}
- .landscape img{height:100%;width:min(205%,1240px);left:max(-101%,calc(50% - 909px));mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
+ .landscape{height:clamp(350px,min(104vw,calc(92vw + 49px)),594px);top:auto;bottom:94px}
+ .landscape img{height:100%;width:clamp(178%,1240px,205%);left:clamp(-101%,max(50% - 909px,100% - 1240px),-78%);mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
  .landscape:after{background:linear-gradient(0deg,#0c0d0e,transparent 23% 82%,#0c0d0eb0)}
  #light{mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
  .controls{gap:8px}
@@ -392,11 +392,11 @@ dialog[open]{animation:enter .3s ease-out}
 #apex3d.ready,#forma3d.ready{opacity:1}
 #cinema{scroll-margin-top:22px}
 @media(max-aspect-ratio:9/10) and (min-width:741px) and (max-width:1100px){
- .hero{min-height:0;display:block;padding:clamp(128px,14svh,200px) 0 42px}
+ .hero{min-height:0;display:block;padding:clamp(112px,12svh,170px) 0 42px}
  .hero h1{font-size:min(9.4vw,86px);margin-bottom:0}
- .intro .actions{margin-top:76vw}
- .landscape{height:84vw;top:auto;bottom:115px}
- .landscape img{height:100%;width:168%;left:-73%;mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
+ .intro .actions{margin-top:73vw}
+ .landscape{height:81vw;top:auto;bottom:115px}
+ .landscape img{height:100%;width:178%;left:-78%;mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
  .landscape:after{background:linear-gradient(0deg,#0c0d0e,transparent 23% 82%,#0c0d0eb0)}
  #light{mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
  .base{position:relative;bottom:auto;margin-top:30px}
