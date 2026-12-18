@@ -55,7 +55,7 @@
     document.documentElement.classList.toggle('still', still);
     button.hidden = reduce.matches;
     button.setAttribute('aria-pressed', String(paused));
-    const label = paused ? 'Включить анимацию' : 'Приостановить анимацию';
+    const label = paused ? 'Включить анимацию и шоурил' : 'Приостановить анимацию и шоурил';
     button.setAttribute('aria-label', label);
     button.title = label;
     if (still || !inView || !ready || document.hidden || document.querySelector('dialog[open]')) return;
@@ -65,7 +65,7 @@
       initialized = true;
       resize();
     }
-    if (!sparks && !glow) { button.hidden = true; return; }
+    if (!sparks && !glow) return;
     frame = requestAnimationFrame(tick);
   }
 

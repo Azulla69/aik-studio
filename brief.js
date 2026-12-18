@@ -5,12 +5,21 @@
     if (!dialog) return;
 
     const key = 'aik.studio.briefs.v2';
-    const products = { site: 'Сайт', app: 'Приложение', game: 'Игра', '3d': '3D-графика' };
+    const products = {
+      site: 'Сайт',
+      app: 'Приложение',
+      web: 'Веб-приложение',
+      system: 'Система',
+      project: 'Спецпроект',
+      '3d': '3D-анимация'
+    };
     const prompts = {
-      site: 'Хочу, чтобы гости могли забронировать тур и оплатить его на сайте.',
-      app: 'Нужен личный кабинет, где клиент сможет следить за заказами.',
-      game: 'Хочу выпустить игру для ПК. Игрок управляет небольшой экспедицией.',
-      '3d': 'Хочу показать, как устроен наш продукт и как собираются детали.'
+      site: 'Хочу продавать туры на сайте и принимать оплату онлайн.',
+      app: 'Нужно мобильное приложение для записи на тренировки.',
+      web: 'Хочу, чтобы клиенты отслеживали заказы в личном кабинете на сайте.',
+      system: 'Нужно связать склад, заказы и доставку в одной системе.',
+      project: 'Для выставки нужна инсталляция, которая реагирует на движения гостей.',
+      '3d': 'Хочу показать в 3D, как собирается наш продукт.'
     };
     const titles = ['Что создадим?', 'Детали проекта', 'Всё верно?'];
     const at = selector => dialog.querySelector(selector);
@@ -78,7 +87,7 @@
     let step = 0;
     let restoring = 0;
     let view = 'form';
-    let opener;
+    let opener, caseOpener;
     let currentText = '';
 
     function records() {
@@ -272,16 +281,21 @@
     };
 
     at('.br-close').onclick = () => dialog.close();
-    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+    dialog.addEventListener('close', () => {
+      if (!dialog.open) opener?.focus({ preventScroll: true });
+    });
     dialog.addEventListener('click', e => {
       const b = dialog.getBoundingClientRect();
       if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) dialog.close();
     });
     document.addEventListener('click', e => {
+      // The case dialog closes before its brief button's click reaches document.
+      const card = e.target.closest('[data-project]');
+      if (card && !card.closest('#case')) caseOpener = card;
       const link = e.target.closest('[data-brief]');
       if (!link || dialog.open || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      opener = link;
+      opener = link.closest('#case') ? caseOpener || document.activeElement : link;
       const kind = link.dataset.brief;
       if (Object.hasOwn(products, kind)) product.value = kind;
       form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
