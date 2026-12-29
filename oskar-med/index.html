@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <title>ОскарМед — стоматология в Хабаровске · Концепция AIK Studio</title>
+  <title>ОскарМед · Семейная стоматология в Хабаровске | Демо AIK Studio</title>
   <meta name="description" content="Новый облик ОскарМед. Стоматология для взрослых и детей в Хабаровске. Врачи, услуги, выбор филиала и запись на консультацию.">
   <meta property="og:title" content="ОскарМед · С заботой о вашей улыбке">
   <meta property="og:description" content="Концепция главной страницы для клиники «ОскарМед» от AIK Studio">
@@ -17,8 +17,8 @@
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lora-italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="media/hero.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="page.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="page.js?v=3"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
@@ -36,12 +36,12 @@
 <a class="skip" href="#main">К содержанию</a>
 <header id="header">
  <div class="wrap head">
-  <a class="brand" href="#top" aria-label="ОскарМед, в начало"><img src="media/mark.svg" alt="" width="47" height="47">ОскарМед</a>
+  <a class="brand" href="#top" aria-label="ОскарМед, в начало"><img alt="ОскарМед" src="media/oskar.svg"></a>
   <nav id="nav" aria-label="Главное меню">
-   <a href="#services">Услуги</a><a href="#team">Врачи</a><a href="#prices">Цены</a><a href="#about">О клинике</a><a href="#contacts">Контакты</a>
+   <a href="#services">Услуги</a><a href="#team">Врачи</a><a href="#prices">Цены</a><a href="#about">О клинике</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
    <button class="btn menuCta" data-book>Записаться на приём</button>
   </nav>
-  <div class="headActions">
+  <div class="headActions"><button class="openPanel" title="Попробовать управление сайтом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M10 9v12"/></svg>Демо панели</button>
    <a href="tel:+74212260590" class="call" aria-label="Позвонить в клинику +7 4212 26 05 90"><svg><use href="#phone"/></svg><span>+7 (4212) 26-05-90</span></a>
    <button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i><i></i></button>
   </div>
@@ -57,15 +57,16 @@
   </div>
   <div class="wrap heroContent">
    <div class="intro">
-    <a class="city" href="#contacts"><svg><use href="#pin"/></svg>Стоматология в Хабаровске</a>
+    <a class="city" href="#contacts"><svg><use href="#pin"/></svg>Семейная стоматология в Хабаровске</a>
     <h1>С заботой о вашей<br><em>улыбке</em></h1>
-    <p>Лечим зубы взрослым и детям в двух филиалах города. Согласуем стоимость до начала лечения.</p>
+    <p>Принимаем взрослых и детей в двух филиалах. Стоимость согласуем до начала лечения.</p>
    </div>
-   <div class="heroBtns"><button class="btn" data-book><svg><use href="#cal"/></svg>Записаться на приём</button><a href="#team" class="inline">Выбрать врача</a></div>
+   <div class="heroBtns"><button class="btn" data-book><svg><use href="#cal"/></svg>Записаться на приём</button><a href="#team" class="doctorShortcut"><span class="smallTeam"><img src="media/doc-3.webp" data-avatar="doc-3" alt=""><img src="media/doc-1.webp" data-avatar="doc-1" alt=""><img src="media/doc-2.webp" data-avatar="doc-2" alt=""></span>Выбрать врача</a></div>
   </div>
  </section>
  <section class="wrap services block" id="services">
   <div class="sectionHead"><h2>Услуги клиники</h2><button class="link expand" aria-expanded="false" aria-controls="extra"><span>Все услуги</span><svg><use href="#plus"/></svg></button></div>
+  <div class="intents" role="group" aria-label="Что вас интересует?"><button data-service="2">Выровнять зубы</button><button data-service="0">Установить имплант</button><button data-service="4">Записать ребёнка</button><button data-service="5">Сделать чистку</button></div>
   <div id="primary" class="primary">
    <button data-service="0"><span class="object"></span><span class="serviceName">Имплантация</span><svg><use href="#plus"/></svg></button>
    <button data-service="1"><span class="object"></span><span class="serviceName">Лечение зубов</span><svg><use href="#plus"/></svg></button>
@@ -86,39 +87,83 @@
    <button class="circle forward" data-turn="1" aria-label="Следующий специалист"><svg><use href="#next"/></svg></button>
   </div>
   <div class="teamBio wrap" aria-live="polite" aria-atomic="true"></div>
-  <div class="dots teamDots" role="group" aria-label="Выбрать сотрудника"></div>
+  <div class="dots teamDots" role="group" aria-label="Выбрать сотрудника"></div><button id="demoEdit" class="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 13-13 4 4L9 19l-6 2Z M15 5l4 4"/></svg>Попробовать заменить фото</button>
  </section>
- <section class="wrap prices block" id="prices">
-  <div class="pricePhoto"><img loading="lazy" src="media/consult.webp" width="1254" height="1254" alt="Врач показывает модель зубного ряда"></div>
-  <div class="priceCopy">
-   <h2>Стоимость<br><em>имплантации</em></h2>
-   <p>Сравните три системы с коронкой из диоксида циркония. Окончательный план составит врач после осмотра.</p>
-   <div id="systems">
-    <details><summary>NeoDent <strong>65 000 ₽</strong><svg><use href="#plus"/></svg></summary><p>Бразилия · Отсроченная нагрузка</p><button class="link" data-book="Имплантация · NeoDent">Обсудить с врачом</button></details>
-    <details><summary>Osstem <strong>75 000 ₽</strong><svg><use href="#plus"/></svg></summary><p>Южная Корея · Отсроченная нагрузка</p><button class="link" data-book="Имплантация · Osstem">Обсудить с врачом</button></details>
-    <details><summary>Straumann <strong>88 000 ₽</strong><svg><use href="#plus"/></svg></summary><p>Швейцария · Моментальная нагрузка</p><button class="link" data-book="Имплантация · Straumann">Обсудить с врачом</button></details>
+<section class="wrap block treatment" id="prices" aria-labelledby="calcTitle">
+  <div class="sectionHead">
+   <h2 id="calcTitle">Стоимость <em>лечения</em></h2>
+   <a class="inline" href="https://oskar-med.ru/uslugi" target="_blank" rel="noopener">Весь прайс</a>
+  </div>
+  <div class="treatmentGrid">
+   <div class="treatmentModel">
+    <div class="revealFrame" id="teethCompare">
+     <img class="beforeImage" src="media/before.webp" alt="Модель зубного ряда с отсутствующим зубом" loading="lazy">
+     <img class="afterImage" src="media/after.webp" alt="Та же модель с коронкой" loading="lazy">
+     <div class="indicators" aria-hidden="true"><span>До</span><span>После</span></div>
+     <div class="revealRail" aria-hidden="true"><span><svg><use href="#prev"/></svg><svg><use href="#next"/></svg></span></div>
+     <input type="range" min="0" max="100" step="1" value="45" id="reveal" aria-label="Сравнить модель до и после установки коронки">
+    </div>
+    <div class="steps3d" role="group" aria-label="Этапы на модели">
+     <button data-step="0">До</button><button data-step="1">С опорой</button><button data-step="2">С коронкой</button><button data-step="3" aria-pressed="true">Сравнить</button>
+    </div>
+    <p class="footnote" id="modelHint" aria-live="polite">3D-модель имплантации. Проведите по изображению, чтобы сравнить два состояния.</p>
+    <a class="exampleLink inline" href="https://oskar-med.ru/#rec413809423" rel="noopener" target="_blank">Посмотреть примеры на сайте клиники ↗</a>
    </div>
-   <a class="inline" href="https://oskar-med.ru/implant" target="_blank" rel="noopener">Подробнее об имплантации</a>
+   <div class="consultPhoto" hidden><img src="media/consult.webp" width="1254" height="1254" alt="Врач на консультации показывает модель зубов" loading="lazy"></div>
+   <div class="calculator">
+    <div class="chooseTreatment" role="group" aria-label="Услуга для расчёта">
+     <button data-kind="0" aria-pressed="true">Имплантация</button><button data-kind="1">Гигиена</button><button data-kind="2">Отбеливание</button>
+    </div>
+    <div class="costInfo"><p id="unitDetails"></p><button class="link compare" aria-expanded="false" aria-controls="systems">Сравнить все варианты</button></div>
+    <div id="systems" role="group" aria-label="Выберите вариант"></div>
+    <div class="countWrap"><span>Количество зубов</span><div class="stepper">
+     <button id="subtract" aria-label="Уменьшить количество">−</button>
+     <output id="quantity" aria-label="Количество зубов">1</output>
+     <button id="add" aria-label="Увеличить количество">+</button>
+    </div></div>
+    <div class="estimate"><div aria-live="polite"><small>Предварительно</small><strong id="sum"></strong></div><button id="discuss" class="btn">Обсудить расчёт</button></div>
+    <p class="footnote">Расчёт по <a id="priceSource" rel="noopener" target="_blank" href="https://oskar-med.ru/implant">ценам клиники</a>. Итоговую стоимость врач уточнит после осмотра.</p>
+   </div>
   </div>
  </section>
  <section class="about block wrap" id="about">
   <div>
    <h2>Внутри <em>ОскарМед</em></h2>
-   <p>В наших клиниках в Хабаровске принимают и детей, и взрослых. Врач объяснит, что видно на снимке, расскажет о вариантах лечения и ответит на вопросы.</p>
-   <p>Используем дентальный микроскоп и внутриротовой сканер. Сканер помогает получить цифровую модель зубов.</p>
+   <p>Первый приём начинаем с разговора. Вы рассказываете, что вас беспокоит, врач показывает снимки и объясняет, какие есть варианты лечения.</p>
+   <p>В галерее можно познакомиться с командой и заглянуть в кабинеты ещё до визита.</p>
    <a class="inline" href="https://oskar-med.ru/about" target="_blank" rel="noopener">Больше о клинике</a>
   </div>
-  <div class="gallery" aria-label="Фотографии клиники" role="region" tabindex="0">
+  <div class="clinicAlbum"><div class="gallery" aria-label="Фотографии клиники" role="region" tabindex="0">
    <img id="scene" src="media/clinic-27.webp" alt="Команда ОскарМед" width="1080" height="810" loading="lazy">
    <div class="galleryBar"><span id="caption" aria-live="polite">Команда клиники</span>
-    <button class="circle" data-photo="-1" aria-label="Предыдущее фото"><svg><use href="#prev"/></svg></button>
+    <button class="zoomPhoto circle" aria-label="Увеличить фотографию"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><button class="circle" data-photo="-1" aria-label="Предыдущее фото"><svg><use href="#prev"/></svg></button>
     <button class="circle" data-photo="1" aria-label="Следующее фото"><svg><use href="#next"/></svg></button>
    </div>
   </div>
+ <div class="miniGallery" role="group" aria-label="Выбрать фотографию"></div></div></section>
+ <section id="reviews" class="wrap block reviews" aria-labelledby="reviewsTitle">
+  <div class="sectionHead">
+   <h2 id="reviewsTitle">Что отмечают <em>пациенты</em></h2>
+   <a class="inline" href="https://oskar-med.ru/feedback" target="_blank" rel="noopener">Все отзывы</a>
+  </div>
+  <div class="reviewList"></div>
+  <p class="footnote">Отзывы с ПроДокторов в кратком пересказе. Подробности и другие мнения доступны на страницах филиалов.</p>
  </section>
- <section class="contacts block wrap" id="contacts">
+ <section class="wrap block" id="demoFiles" hidden></section><section class="contacts block wrap" id="contacts">
   <div class="sectionHead"><h2>Выберите филиал</h2><span class="city"><svg><use href="#pin"/></svg>Хабаровск</span></div>
-  <div id="addresses"></div>
+  <div class="branchGrid">
+   <div id="addresses"></div>
+   <div class="locationMap" role="region" aria-label="Карта двух филиалов ОскарМед">
+    <div class="panMap">
+     <img loading="lazy" src="media/streets.svg" draggable="false" alt="Схема улиц Хабаровска">
+     <button class="mapPin" style="left:62.144%;top:26.378904%" data-pin="0" aria-label="Показать филиал на Кола Бельды, 1"><i>1</i><span>Кола Бельды, 1</span></button>
+     <button class="mapPin" style="left:37.969778%;top:73.524408%" data-pin="1" aria-label="Показать филиал на Советской, 32"><i>2</i><span>Советская, 32</span></button>
+    </div>
+    <button class="allPoints" aria-label="Показать оба филиала"><svg><use href="#pin"/></svg>Оба филиала</button>
+    <div class="zoomMap"><button aria-label="Приблизить карту">+</button><button aria-label="Отдалить карту">−</button></div>
+    <div class="credits"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · данные <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+   </div>
+  </div>
  </section>
  <section class="outro wide block">
   <div class="wrap">
@@ -128,7 +173,7 @@
  </section>
 </main>
 <footer class="wrap">
- <div class="bottom"><a class="brand" href="#top"><img src="media/mark.svg" width="42" height="42" alt="">ОскарМед</a>
+ <div class="bottom"><a class="brand" href="#top"><img alt="ОскарМед" src="media/oskar.svg"></a>
   <a href="https://oskar-med.ru/rules-docs" target="_blank" rel="noopener">Документы</a>
   <a href="https://oskar-med.ru/policy" target="_blank" rel="noopener">Конфиденциальность</a>
   <a href="mailto:dir@oskar27.ru">dir@oskar27.ru</a>
