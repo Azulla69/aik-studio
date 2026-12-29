@@ -117,16 +117,108 @@ function portraitStyle(person,scale=person.scale,src=pictures[person.img]){
  const origin=src===origPics[person.img]?person.cx+'% '+person.cy+'%':'50% 28%';
  return 'scale:'+scale/100+';transform-origin:'+origin;
 }
-const services = [
- ['Имплантация','Восстановление зуба с помощью импланта и коронки. На консультации врач обсудит с вами план лечения, сроки и выбор системы.','implant'],
- ['Лечение зубов','Осмотр, диагностика и лечение кариеса. Если нужно лечение каналов, в клинике используют дентальный микроскоп.','lechenie'],
- ['Ортодонтия','Исправление прикуса и выравнивание зубов. Врач объяснит, как проходит лечение и какой вариант подойдёт вам или вашему ребёнку.','prikus'],
- ['Протезирование','Восстановление формы зубов и жевательной функции. На консультации ортопед расскажет о подходящих конструкциях и материалах.','protez'],
- ['Детская стоматология','Знакомство с врачом, профилактика, лечение молочных и постоянных зубов. Администратор подскажет, как подготовить ребёнка к первому посещению.','detstvo'],
- ['Профессиональная гигиена','Удаление налёта и зубного камня. Гигиенист поможет подобрать средства для ежедневного ухода за зубами.','gigiena'],
- ['Хирургия','Консультация стоматолога-хирурга и удаление зубов, в том числе зубов мудрости.','udalenie-zubov'],
- ['Коронки','Подбор коронки с учётом формы, оттенка зубов и пожеланий пациента.','koronki']
+// Service tiles, search, price choices and appointment summary share one catalogue.
+// Each entry quotes an individual line item from the clinic's price list.
+const catalogue = [
+ {
+  id:'implant',title:'Имплантация',teaser:'Имплант с коронкой',from:true,
+  words:'установить имплант имплантат импланты восстановить зуб нет зуба отсутствует зуб',
+  aliases:['неодент','осстем остем','штрауман страуман'],
+  heading:'Имплант с коронкой из диоксида циркония',path:'implant',source:'implant',doctors:[0],
+  rows:[
+   ['NeoDent',65000,'Бразилия · Отсроченная нагрузка','tooth'],
+   ['Osstem',75000,'Южная Корея · Отсроченная нагрузка','tooth'],
+   ['Straumann',88000,'Швейцария · Моментальная нагрузка','tooth']
+  ]
+ },
+ {
+  id:'care',title:'Лечение зубов',teaser:'Пломба',from:true,
+  words:'вылечить зуб кариес терапия',
+  aliases:['поставить пломбу пломбы','скол переднего зуба','композитная пломба'],
+  heading:'Восстановление зуба',info:'Здесь указана цена за один зуб. На приёме стоматолог уточнит, какой материал и объём работы потребуются.',path:'lechenie',source:'uslugi#1',doctors:[3,6,7],
+  rows:[
+   ['Фотополимерная пломба',6000,'Полости I, V и VI классов по Блэку','tooth'],
+   ['Эстетическая реставрация',9000,'Восстановление формы зуба','tooth'],
+   ['Восстановление композитом',9500,'С анестезией и изоляцией зуба коффердамом','tooth']
+  ]
+ },
+ {
+  id:'ortho',title:'Ортодонтия',teaser:'Первичный приём',
+  words:'выровнять зубы выравнивание исправить прикус ортодонт прикус',
+  aliases:['элайнеры брекеты брекет-система'],
+  heading:'Исправление прикуса',info:'Консультация, ретейнер и пластинка оплачиваются отдельно. Стоимость всего курса ортодонт определит после диагностики.',path:'prikus',source:'uslugi#5',doctors:[1,4],
+  rows:[
+   ['Консультация ортодонта',1500,'Первичный приём'],
+   ['Установка ретейнера',7000,'На одну челюсть','jaw'],
+   ['Ортодонтическая пластинка',25000,'С винтом и вестибулярной дугой, включая установку']
+  ]
+ },
+ {
+  id:'prosthetics',title:'Протезирование',teaser:'Частичный протез',
+  words:'установить зубные протезы съёмный вставные зубы ортопед',
+  heading:'Съёмные протезы',info:'Цены указаны за одну челюсть. Стоматолог-ортопед обсудит с вами конструкцию и способ крепления.',path:'protez',source:'uslugi#4',doctors:[0],
+  rows:[
+   ['Частичный протез',40000,'Съёмный пластиночный протез','jaw'],
+   ['Полный протез',50000,'Съёмный пластиночный протез','jaw'],
+   ['Бюгельный протез',70000,'С кламмерной фиксацией','jaw']
+  ]
+ },
+ {
+  id:'kids',title:'Детская стоматология',short:'Детям',teaser:'Первичный приём',
+  words:'записать ребёнка детский стоматолог ребёнок дети детям детские маленьким',
+  heading:'Приём ребёнка',info:'На первом приёме ребёнок знакомится с врачом. Детский стоматолог проводит осмотр и обсуждает дальнейшие шаги с родителями.',path:'detstvo',source:'uslugi#6',doctors:[2],
+  rows:[
+   ['Первичный приём',1000,'Консультация детского стоматолога'],
+   ['Профессиональная гигиена',3000,'При молочном прикусе, с фторированием'],
+   ['Кариес молочного зуба',7000,'Анестезия, коффердам и фотополимерная пломба','tooth']
+  ]
+ },
+ {
+  id:'hygiene',title:'Гигиена',teaser:'Чистка зубов',from:true,
+  words:'убрать налёт зубной камень сделать чистку профгигиена профессиональная чистка зубов',
+  heading:'Профессиональная чистка',info:'Стоимость указана за всю полость рта. Выберите вариант с учётом срока после предыдущей чистки и наличия брекетов.',path:'gigiena',source:'uslugi#7',doctors:[5],
+  rows:[
+   ['Через полгода',4000,'Прошло 6 месяцев с предыдущей чистки'],
+   ['После перерыва',6000,'Прошло больше 6 месяцев'],
+   ['С брекетами',7000,'Во время лечения или после снятия брекетов']
+  ]
+ },
+ {
+  id:'surgery',title:'Хирургия',teaser:'Простое удаление',
+  words:'хирург удалить зуб удаление зуба',
+  aliases:['мудрости восьмёрка','','мудрости восьмёрка'],
+  heading:'Хирургические услуги',info:'Здесь указана стоимость отдельных процедур. Сложность удаления определит хирург на приёме.',path:'udalenie-zubov',source:'uslugi#2',doctors:[0,7],
+  rows:[
+   ['Простое удаление',4000,'Один зуб','tooth'],
+   ['Резекция верхушки корня',10000,'Одна операция'],
+   ['Особые случаи удаления',11000,'Ретинированный, дистопированный или сверхкомплектный зуб','tooth']
+  ]
+ },
+ {
+  id:'crowns',title:'Коронки',teaser:'Металлокерамика',
+  words:'поставить коронку коронка',
+  aliases:['металлокерамическая','цирконий циркониевая','временную'],
+  heading:'Коронка на свой зуб',info:'Каждая цена относится к одному собственному зубу. Для коронки на импланте выберите «Имплантация».',path:'koronki',source:'uslugi#4',doctors:[0],
+  rows:[
+   ['Металлокерамика',25000,'Постоянная коронка','tooth'],
+   ['Диоксид циркония',31000,'Стандартная эстетика, окрашивание','tooth'],
+   ['Временная коронка',2500,'Изготовление прямым методом','tooth']
+  ]
+ },
+ {
+  id:'whitening',title:'Отбеливание',teaser:'Opalescence',
+  words:'отбелить зубы осветлить эмаль белоснежная улыбка',
+  aliases:['опалесценс','зум','зум'],
+  heading:'Отбеливание зубов',info:'В стоимость входит отбеливание зубов в зоне улыбки на обеих челюстях. Для варианта с чисткой выберите комплекс.',path:'gigiena',source:'uslugi#7',doctors:[5],
+  rows:[
+   ['Opalescence',20000,'Обе челюсти в зоне улыбки'],
+   ['ZOOM 4',30000,'Аппаратное отбеливание'],
+   ['ZOOM 4 + гигиена',36000,'Отбеливание и профессиональная чистка']
+  ]
+ }
 ];
+const displayOrder=[0,1,2,4,5,3,7,6,8];
+const money=amount=>amount.toLocaleString('ru-RU')+'\u00a0₽';
 const branches=[
  {street:'ул. Кола Бельды, 1',phone:'79141580321',shown:'+7 (914) 158-03-21'},
  {street:'ул. Советская, 32',phone:'79141580266',shown:'+7 (914) 158-02-66'}
@@ -168,10 +260,12 @@ const opening=[
 ];
 const clinicDay=new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Vladivostok',day:'numeric',month:'long',weekday:'short'});
 const clinicClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Vladivostok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-function book(choice='',which=0){
+function book(choice='',which=0,careId=null,doctorId=null){
+ const doctorOptions=careId===null?'':'<label class="picker">Врач<select id="visitDoctor"><option value="">Любой специалист по услуге</option>'+
+  catalogue[careId].doctors.map(i=>'<option '+(i===doctorId?'selected':'')+'>'+staff[0][i].name+'</option>').join('')+'</select></label>';
  show('<div class="booking"><h2 id="detailTitle">Запись на приём</h2>'+
  (choice?'<p class="selection">'+choice+'</p>':'')+
- '<fieldset><legend>Выберите филиал</legend>'+
+ doctorOptions+'<fieldset><legend>Выберите филиал</legend>'+
  branches.map((b,i)=>'<label><input type="radio" name="branch" value="'+i+'" '+(which===i?'checked':'')+'><span>'+b.street+'<small>'+opening[i].short+' · 09:00–20:00</small></span></label>').join('')+
  '</fieldset><div class="preferences"><label class="picker">Желаемая дата<select id="visitDay"></select></label>'+
  '<label class="picker">Время в Хабаровске<select id="visitTime"></select></label></div>'+
@@ -179,6 +273,8 @@ function book(choice='',which=0){
  '<div class="dialogBtns"><a class="btn" target="_blank" rel="noopener noreferrer" id="chat">'+icon('bubble')+'Продолжить в WhatsApp</a><a class="inline" id="ring"></a></div>'+
  '<small class="destination">Откроется чат клиники с готовым текстом. Сообщение отправляете вы.</small></div>');
  const date=$('#visitDay'),time=$('#visitTime');
+ const visitDoctor=$('#visitDoctor');
+ if(visitDoctor)visitDoctor.onchange=updateLink;
  const selectedBranch=()=>Number($('.booking input:checked').value);
  const now=Object.fromEntries(clinicClock.formatToParts(new Date()).map(p=>[p.type,+p.value]));
  const midnight=Date.UTC(now.year,now.month-1,now.day);
@@ -186,7 +282,7 @@ function book(choice='',which=0){
   const b=branches[selectedBranch()];
   const day=date.value?date.selectedOptions[0].textContent.split(', ').pop():'в ближайший рабочий день';
   const when=day+(time.value?' в '+time.value:' в любое время');
-  const text='Здравствуйте! Хочу записаться на приём в «ОскарМед» ('+b.street+').'+(choice?'\n'+choice+'.':'')+'\nМне удобно '+when+'. Подскажите, пожалуйста, есть ли запись?';
+  const text='Здравствуйте! Хочу записаться на приём в «ОскарМед» ('+b.street+').'+(choice?'\n'+choice+'.':'')+(visitDoctor?.value?'\nЖелаемый врач — '+visitDoctor.value+'.':'')+'\nМне удобно '+when+'. Подскажите, пожалуйста, есть ли запись?';
   $('#chat').href='https://wa.me/'+b.phone+'?text='+encodeURIComponent(text);
   $('#ring').href='tel:+74212260590';
   $('#ring').innerHTML=icon('phone')+'Позвонить в клинику';
@@ -218,25 +314,9 @@ function book(choice='',which=0){
  date.onchange=updateTimes;time.onchange=updateLink;
  updateDays();
 }
-function service(i){
- const [title,desc,url]=services[i];
- show((i<4?'<div class="detailVisual" data-service="'+i+'"><span class="object"></span></div>':'')+
-  '<h2 id="detailTitle">'+title+'</h2><p>'+desc+'</p><div class="dialogBtns"><button class="btn" data-book="'+title+'">'+icon('cal')+'Записаться на приём</button>'+
-  (i===5?'<a class="inline" href="#prices" data-close data-calc="1">Рассчитать стоимость</a>':i===0?'<a class="inline" href="#prices" data-close data-calc="0">Сравнить цены</a>':'<a class="inline" href="https://oskar-med.ru/'+url+'" target="_blank" rel="noopener">Подробнее об услуге</a>')+'</div>');
- suggestDoctors(i);
-}
-$('#extra').innerHTML=services.slice(4).map(([name],i)=>'<button data-service="'+(i+4)+'">'+name+icon('plus')+'</button>').join('');
-$('.expand').onclick=e=>{
- const open=$('#extra').hidden;
- $('#extra').hidden=!open;
- e.currentTarget.setAttribute('aria-expanded',String(open));
- $('.expand span').textContent=open?'Свернуть':'Все услуги';
-};
 document.addEventListener('click',e=>{
- const action=e.target.closest('[data-book],button[data-service]');
- if(!action)return;
- if(action.hasAttribute('data-book'))book(action.dataset.book,Number(action.dataset.branch||0));
- else service(Number(action.dataset.service));
+ const action=e.target.closest('[data-book]');
+ if(action)book(action.dataset.book,Number(action.dataset.branch||0));
 });
 
 // Five positions on the arc, with an independent selection for each group.
@@ -346,25 +426,6 @@ enableGestures($('.gallery'),slide);
 
 // Local demonstration: changes stay in this document until the page is reloaded.
 
-const staffFor=[[0],[3,6,7],[1,4],[0],[2],[5],[0,7],[0]];
-function suggestDoctors(index){
- const later=$('#panel .dialogBtns');
- const box=document.createElement('div');
- box.className='recommend';
- box.innerHTML='<strong>'+(staffFor[index].length>1?'Выберите специалиста':'Приём ведёт')+'</strong>';
- for (let j of staffFor[index]){
-  const p=staff[0][j];
-  const el=document.createElement('button');
-  el.innerHTML='<img class="miniDoc" alt="" src="'+pictures[p.img]+'"><span>'+p.name+'<small>'+p.role+'</small></span>'+icon('next');
-  el.onclick=()=>{
-   dialog.close();selected[0]=j;initGroup(0);
-   $('#team').scrollIntoView({block:'start'});
-   stage.focus({preventScroll:true});
-  };
-  box.append(el);
- }
- later.before(box);
-}
 const edits={};
 const docTemplates=['Договор на оказание платных услуг','Выписка об аккредитации'];
 const hints=['Договор.pdf','Выписка.pdf'];
@@ -514,67 +575,158 @@ reveal.oninput=drawReveal;
 all('[data-step]').forEach((b,i)=>b.onclick=()=>modelState(i));
 modelState(3);
 
-// Prices for the illustrated options. Extended price lists are linked next to the estimate.
-const options=[
- {label:'Имплантация',intro:'Один имплант с коронкой из диоксида циркония',page:'implant',list:[
-  ['NeoDent',65000,'Бразилия · Отсроченная нагрузка'],
-  ['Osstem',75000,'Южная Корея · Отсроченная нагрузка'],
-  ['Straumann',88000,'Швейцария · Моментальная нагрузка']
- ]},
- {label:'Гигиена',intro:'Профессиональная гигиена всей полости рта',page:'uslugi',list:[
-  ['Через 6 месяцев',4000,'Между процедурами прошло полгода'],
-  ['Более 6 месяцев',6000,'После перерыва больше полугода'],
-  ['С брекетами',7000,'Во время лечения или после снятия брекетов']
- ]},
- {label:'Отбеливание',intro:'Зона улыбки на обеих челюстях',page:'uslugi',list:[
-  ['Opalescence',20000,'Профессиональное отбеливание'],
-  ['ZOOM 4',30000,'Аппаратное отбеливание'],
-  ['ZOOM 4 + гигиена',36000,'Комплекс из двух процедур']
- ]}
-];
-const money=amount=>amount.toLocaleString('ru-RU')+' ₽';
-let kind=0,qty=1,showAll=false;
-const serviceChoice=[0,0,0];
-const compare=$('.compare'),systems=$('#systems');
-function updateTotal(){
- const line=options[kind].list[serviceChoice[kind]],n=kind===0?qty:1;
- $('#quantity').textContent=n;
- $('#subtract').disabled=n===1;$('#add').disabled=n>=12;
- $('#sum').textContent=money(line[1]*n);
- $('#discuss').onclick=()=>book('Интересует услуга «'+options[kind].label+'» ('+line[0]+(kind===0?', количество — '+n:'')+'). Предварительный расчёт на сайте — '+money(line[1]*n));
+// Services and search results link directly to the corresponding price row.
+const queryBox=$('#careQuery'), hits=$('#matches'), tiles=$('#serviceTiles');
+const careSelect=$('#careSelect');
+const art=i=>'<span class="sculpture" aria-hidden="true" style="--sx:'+i%3*50+'%;--sy:'+Math.floor(i/3)*50+'%"></span>';
+const jumpArrow='<span class="jumpArrow">'+icon('outArrow')+'</span>';
+function priceURL(i,j=0,doctor=null,n=1){
+ const suffix=doctor===null?'':'&doctor='+doctor;
+ return '?service='+catalogue[i].id+'&option='+j+suffix+(n>1?'&units='+n:'')+'#prices';
 }
-function selectItem(i){
- serviceChoice[kind]=i;
- all('#systems button').forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===i)));
- updateTotal();
+function priceLink(i,j=0,doctor=null){
+ return '<a data-price href="'+priceURL(i,j,doctor)+'"';
 }
-function renderCalculator(i){
- kind=i;
- all('[data-kind]').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===kind)));
- const cat=options[kind];
- $('#unitDetails').textContent=cat.intro;
- $('#priceSource').href='https://oskar-med.ru/'+cat.page;
- $('.countWrap').hidden=kind!==0;
- $('.treatmentModel').hidden=kind!==0;
- $('.consultPhoto').hidden=kind===0;
- systems.innerHTML=cat.list.map(([label,price,details])=>'<button><span><b>'+label+'</b><small>'+details+'</small></span><strong>'+money(price)+'</strong></button>').join('');
- all('#systems button').forEach((btn,k)=>btn.onclick=()=>selectItem(k));
- selectItem(serviceChoice[i]);
-}
-compare.onclick=()=>{
- showAll=!showAll;
- compare.setAttribute('aria-expanded',String(showAll));
- compare.textContent=showAll?'Скрыть подробности':'Сравнить все варианты';
- systems.classList.toggle('expanded',showAll);
-};
-all('[data-kind]').forEach((el,i)=>el.onclick=()=>renderCalculator(i));
-document.addEventListener('click',e=>{
- const go=e.target.closest('a[data-calc]');
- if(go)renderCalculator(Number(go.dataset.calc));
+tiles.innerHTML=displayOrder.map((i,n)=>{
+ const item=catalogue[i],name=item.short||item.title;
+ const caption=item.teaser;
+ const quote=(item.from?'от ':'')+money(item.rows[0][1]);
+ const className=n===0?'signature':n>4?'compact':'standard';
+ return priceLink(i)+' class="serviceTile '+className+' '+item.id+'">'+art(i)+
+   (n===0?'<span class="spark">'+icon('star')+icon('star')+'</span>':'')+
+   '<span class="tileName">'+name+'</span><span class="tileText">'+caption+'</span>'+
+   ' <strong>'+quote+'</strong>'+jumpArrow+'</a>';
+}).join('');
+const normalise=value=>value.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+const indexEntries=displayOrder.flatMap(i=>{
+ const entry=catalogue[i];
+ const common=[entry.title,entry.words,entry.heading].join(' ');
+ return entry.rows.map(([label,price,details],j)=>({
+  i,j,label,price,details,
+  keywords:normalise([common,label,details,entry.aliases?.[j],j===0?entry.teaser:''].join(' ')),
+  precise:normalise(label+' '+details)
+ }));
 });
-$('#add').onclick=()=>{qty=Math.min(qty+1,12);updateTotal()};
-$('#subtract').onclick=()=>{qty=Math.max(qty-1,1);updateTotal()};
-renderCalculator(0);
+function searchCare(){
+ const term=normalise(queryBox.value);
+ tiles.hidden=!!term;
+ hits.hidden=!term;
+ $('#clearQuery').hidden=!queryBox.value;
+ if(!term){hits.replaceChildren();$('#matchStatus').textContent='';return}
+ const words=term.split(' '),contains=text=>words.every(w=>text.includes(w));
+ const people=staff[0].flatMap((doc,d)=>{
+  if(!contains(normalise(doc.name)))return [];
+  const profileLink='<a href="#team" data-profile="'+d+'" class="result"><img alt="" data-avatar="'+doc.img+'" src="'+pictures[doc.img]+'"><span><small>'+doc.role+'</small>'+doc.name+'</span>'+jumpArrow+'</a>';
+  return [profileLink,...displayOrder.filter(i=>catalogue[i].doctors.includes(d)).map(i=>
+   priceLink(i,0,d)+' class="result"><img alt="" data-avatar="'+doc.img+'" src="'+pictures[doc.img]+'"><span><small>'+catalogue[i].title+'</small>'+doc.name+'</span>'+jumpArrow+'</a>')];
+ });
+ const procedures=indexEntries.filter(row=>contains(row.keywords)).sort((a,b)=>Number(contains(b.precise))-Number(contains(a.precise))).map(({i,j,label,price})=>
+  priceLink(i,j)+' class="result">'+art(i)+'<span><small>'+catalogue[i].title+'</small>'+label+'</span><strong>'+money(price)+'</strong>'+jumpArrow+'</a>');
+ const count=people.length+procedures.length;
+ $('#matchStatus').textContent=count?'Найдено вариантов — '+count:'Ничего не найдено';
+ hits.innerHTML=count?people.concat(procedures).join(''):
+  '<div class="noHits"><h3>Такой услуги или врача не нашли</h3><p>Попробуйте другое название или посмотрите полный прайс.</p><button class="link">Все направления</button><a class="inline" href="https://oskar-med.ru/uslugi" target="_blank" rel="noopener">Прайс клиники '+icon('outArrow')+'</a></div>';
+ if(!count)$('.noHits button').onclick=resetQuery;
+}
+function resetQuery(){queryBox.value='';searchCare();queryBox.focus({preventScroll:true})}
+$('#clearQuery').onclick=resetQuery;
+queryBox.oninput=searchCare;
+queryBox.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){e.preventDefault();resetQuery()}
+ if(e.key==='Enter'){e.preventDefault();hits.querySelector('a.result')?.click()}
+};
+
+// Each estimate is for a single procedure. Preserve compatible quantities only.
+let careIndex=0, rowIndex=0, quantity=1, preferredDoctor=null;
+const selectedRow=()=>catalogue[careIndex].rows[rowIndex];
+const maxUnits=()=>({jaw:2,tooth:12}[selectedRow()[3]]||1);
+function updateTotal(sync=true){
+ const [,price,,unit]=selectedRow();
+ quantity=Math.min(maxUnits(),Math.max(1,quantity));
+ $('.units').hidden=!unit;
+ $('#unitLabel').textContent=unit==='jaw'?'Количество челюстей':'Количество зубов';
+ $('#quantity').value=quantity;
+ $('#subtract').disabled=quantity===1;
+ $('#add').disabled=quantity===maxUnits();
+ $('#sumLabel').textContent=quantity===1?'Предварительно':quantity+' × '+money(price);
+ $('#sum').textContent=money(price*quantity);
+ if(sync)history.replaceState(null,'',priceURL(careIndex,rowIndex,preferredDoctor,quantity));
+}
+function requestVisit(doctor){
+ const [name,price,,unit]=selectedRow();
+ const count=unit?', '+quantity+' '+(unit==='jaw'?(quantity===1?'челюсть':'челюсти'):quantity===1?'зуб':quantity<5?'зуба':'зубов'):'';
+ book(catalogue[careIndex].title+' — '+name+count+'. Предварительная стоимость '+money(price*quantity),0,careIndex,doctor);
+}
+function renderCare(i,j=0,doctor=null,n=1,sync=true){
+ const entry=catalogue[i];
+ careIndex=i;
+ careSelect.value=i;
+ rowIndex=j;
+ quantity=n;
+ preferredDoctor=entry.doctors.includes(doctor)?doctor:null;
+ $('#priceLegend').textContent=entry.heading;
+ $('#procedures').innerHTML=entry.rows.map(([name,price,detail],k)=>
+  '<label class="procedure"><input type="radio" name="serviceOption" value="'+k+'" '+(k===j?'checked':'')+'>'+
+  '<span>'+name+'<small>'+detail+'</small></span><strong>'+money(price)+'</strong></label>'
+ ).join('');
+ $('#priceSource').href='https://oskar-med.ru/'+entry.source;
+ $('.treatmentModel').hidden=i!==0;
+ const visual=$('#careVisual');
+ visual.hidden=i===0;
+ visual.className=entry.id;
+ visual.innerHTML=i===0?'':art(i)+'<div><h3>'+entry.heading+'</h3><p>'+entry.info+'</p>'+
+   '<a class="inline" href="https://oskar-med.ru/'+entry.path+'" target="_blank" rel="noopener">Об услуге '+icon('outArrow')+'</a></div>';
+ $('#doctorTitle').textContent=entry.doctors.length===1?'Приём ведёт':'Выберите врача для записи';
+ $('#careTeam').innerHTML=entry.doctors.map(d=>{
+  const p=staff[0][d];
+  return '<button data-visit="'+d+'" aria-label="Записаться к врачу — '+p.name+'"'+(d===preferredDoctor?' class="chosen"':'')+'><img loading="lazy" src="'+pictures[p.img]+'" data-avatar="'+p.img+'" alt="">'+
+   '<span>'+p.name+'<small>'+p.role+'</small></span>'+icon('cal')+'</button>';
+ }).join('');
+ updateTotal(sync);
+}
+for(const i of displayOrder)careSelect.add(new Option(catalogue[i].title,i));
+careSelect.onchange=()=>renderCare(+careSelect.value);
+$('#procedures').onchange=e=>{
+ const lastUnit=selectedRow()[3];
+ rowIndex=Number(e.target.value);
+ if(lastUnit!==selectedRow()[3])quantity=1;
+ updateTotal();
+};
+$('#add').onclick=()=>{quantity++;updateTotal()};
+$('#subtract').onclick=()=>{quantity--;updateTotal()};
+$('#discuss').onclick=()=>requestVisit(preferredDoctor);
+$('#careTeam').onclick=e=>{
+ const b=e.target.closest('button[data-visit]');
+ if(b)requestVisit(+b.dataset.visit);
+};
+function openEstimate(){
+ const params=new URLSearchParams(location.search);
+ const i=Math.max(0,catalogue.findIndex(item=>item.id===params.get('service')));
+ const row=Number(params.get('option'));
+ const units=Number(params.get('units'));
+ const doc=params.has('doctor')?Number(params.get('doctor')):null;
+ renderCare(i,Number.isInteger(row)&&catalogue[i].rows[row]?row:0,doc,Number.isInteger(units)?units:1,false);
+}
+$('#services').addEventListener('click',e=>{
+ const staffLink=e.target.closest('[data-profile]');
+ if(staffLink){
+  selected[0]=+staffLink.dataset.profile;
+  initGroup(0);
+  stage.focus({preventScroll:true});
+  return;
+ }
+ const a=e.target.closest('[data-price]');
+ if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();
+ history.pushState(null,'',a.href);
+ openEstimate();
+ $('#calcTitle').focus({preventScroll:true});
+ $('#prices').scrollIntoView({block:'start'});
+});
+window.addEventListener('popstate',()=>{if(location.hash==='#prices')openEstimate()});
+openEstimate();
+searchCare();
 
 // Faithful summaries, without patient names or photographs.
 const patientNotes=[
